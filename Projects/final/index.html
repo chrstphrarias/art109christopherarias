@@ -4,27 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="claude:viewport-fit-sides" content="cover">
-  <title>Big Deal</title>
+  <title>Big Deal Treehouse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="tint"></div>
+<div class="tint"></div><div class="dim"></div>
 <header class="hud">
-  <div class="brand">Big Deal<small>cereal, checks, and kanji</small></div>
+  <div class="brand">Big Deal Treehouse<small>everyone moves to the woods</small></div>
   <div class="stats">
     <div class="stat"><b id="sCash">$0</b><span>cash</span></div>
+    <div class="stat"><b id="sWood">0</b><span>planks</span></div>
+    <div class="stat"><b id="sCrew">1</b><span>crew</span></div>
+    <div class="stat"><b id="sFlu">0%</b><span>language </span></div>
+    <div class="stat"><b id="sEps">0.00</b><span>/1155 eps</span></div>
     <div class="stat sus"><span>fed suspicion</span><div class="meter hot"><i id="mSus"></i></div></div>
     <div class="stat sus"><span>lead in cereal belt</span><div class="meter lead"><i id="mLead"></i></div></div>
   </div>
 </header>
 
-<main class="scene">
+<main class="scene" id="scene">
+  <div class="trunk"></div>
+  <div class="fly fly-one"></div><div class="fly fly-two"></div>
+  <div class="fly fly-three"></div><div class="fly fly-four"></div>
+
   <div class="rooms">
 
-    <section class="room" id="rCereal">
+    <section class="room l" id="rCereal">
       <h2>Cereal Works <em>cost cutting dept.</em></h2>
       <p class="lede">Adjust the recipe per box, cheaper ingredients make more money.</p>
       <div class="inner">
@@ -37,9 +45,10 @@
         <div class="row mt-6"><button class="btn" id="runLine">Run the line (10 boxes)</button></div>
         <div class="warn" id="leadWarn"></div>
       </div>
+      <div class="scaffold">Line is shut. Inspectors are on the premises.</div>
     </section>
 
-    <section class="room" id="rPress">
+    <section class="room r" id="rPress">
       <h2>Check Press <em>cash flow dept.</em></h2>
       <p class="lede">They will never know.</p>
       <div class="inner">
@@ -53,27 +62,89 @@
         <div class="kv"><span>each pays out</span><b>$40, +suspicion</b></div>
         <p class="small" id="pressNote">The bank is friendly. The bank is also a federal institution.</p>
       </div>
+      <div class="scaffold">The press is sealed with tape that says EVIDENCE.</div>
     </section>
 
-    <section class="room language" id="rLang">
+    <section class="room l" id="rDorm">
+      <h2>Five Nights at Anime <em>dorm 4B</em></h2>
+      <p class="lede">Finish the episode before your roommate's footsteps reach the door. Tap fast. Space works too.</p>
+      <div class="inner">
+        <div class="screen" id="dormScreen" data-hide="0">
+          <div class="anime">
+            <img class="anime-image" id="animeImage" src="media/wallpaper.jpg" alt="Wallpaper arc">
+            <div id="animeTitle">EP 1: The Wallpaper Arc</div>
+          </div>
+          <div class="chem"><div><b>STUDY GUIDE: ORGANIC CHEM</b><br>Ch. 7: substitution reactions<br>(you have been studying this entire time)</div></div>
+        </div>
+        <div class="kv mt-5"><span>night</span><b id="nightN">1 / 5</b></div>
+        <div class="meter"><i id="hypeBar"></i></div>
+        <div class="kv mt-4"><span>footsteps</span><b id="stepV">distant</b></div>
+        <div class="meter hot"><i id="stepBar"></i></div>
+        <div class="row mt-6">
+          <button class="btn big" id="tapBtn">Start the night</button>
+          <span class="small mono" id="tapRate"></span>
+        </div>
+      </div>
+      <div class="scaffold">Dorm is off limits while you are incarcerated.</div>
+    </section>
+
+    <section class="room r" id="rLang">
       <h2>Language Loft <em>japanese, via pirates</em></h2>
       <p class="lede">Learn real Japanese from the words the show keeps shouting.</p>
       <div class="inner">
-        <div class="card language-card" aria-label="Japanese word">
-          <div class="jp">海賊</div>
-          <div class="kana"></div>
-          <div class="ro"></div>
+        <div class="card"><div class="jp" id="cJp">海賊</div><div class="kana" id="cKana"></div><div class="ro" id="cRo"></div></div>
+        <div class="opts" id="opts"></div>
+        <div class="kv mt-10"><span>words mastered</span><b id="mastered">0 / 12</b></div>
+        <details>
+          <summary>How this teaches the language</summary>
+          <h3>Spaced repetition</h3><p>A right answer moves the word up a review level, so it appears less often. A wrong answer sends it back to the first level.</p>
+          <h3>Active recall</h3><p>You see the word first and must produce the meaning before any answer is confirmed, instead of rereading a list.</p>
+          <h3>Comprehensible input</h3><p>One Piece shows subtitles. Words you have mastered light up there, so you meet them in context, at quarter speed, with time to read.</p>
+          <h3>Interleaving and distractors</h3><p>Wrong options are drawn from other words you are learning, which forces you to discriminate AND recognize.</p>
+          <h3>Kana and reading on the card</h3><p>Each card shows kanji, the kana reading and romaji, so reading and sound are learned together from day one.</p>
+        </details>
+      </div>
+      <div class="scaffold" id="langLocked"></div>
+    </section>
+
+    <section class="room wide" id="rTV">
+      <h2>One Piece <em>0.25x playback</em></h2>
+      <p class="lede">Every episode, every filler arc, at a quarter of normal speed.</p>
+      <div class="inner">
+        <div class="tv" id="tv">
+          <img class="tv-scene" id="tvScene" src="media/luffy.gif" alt="Luffy tipping his straw hat">
+          <div class="subs" id="subs" title="Click for the next line"><div class="sj" id="subJ"></div><div class="se" id="subE"></div></div>
         </div>
-        <div class="language-choices" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="kv mt-10"><span>words mastered</span><b>0 / 12</b></div>
+        <div class="meter meter-large mt-6"><i id="epBar"></i></div>
+        <div class="kv mt-4"><span>watched</span><b id="epV">0.00 / 1155 episodes</b></div>
+        <div class="kv"><span>time still required at 0.25x</span><b id="epLeft"></b></div>
+        <div class="row mt-6">
+          <button class="btn" id="playBtn">Play at 0.25x</button>
+          <span class="small">Each hour of real time moves the story forward 15 minutes. Planks arrive while you watch.</span>
+        </div>
       </div>
     </section>
 
   </div>
 </main>
 
+<section class="ground" id="ground">
+  <h2>The Treehouse</h2>
+  <p class="small">Spend planks to build. Each tier has its own requirements.</p>
+  <svg id="house" class="treehouse-illustration" viewBox="0 0 320 210" aria-label="Treehouse progress"></svg>
+  <div class="row"><button class="btn" id="buyPlank">Buy 5 planks ($50)</button><button class="btn" id="buildBtn">Build</button></div>
+  <div class="kv mt-6"><span id="buildName">Next: Platform</span><b id="buildCost"></b></div>
+  <div class="crew" id="crew" aria-label="Crew"></div>
+  <div class="treehouse-win" id="win" aria-live="polite">
+    <h2>Treehouse complete!</h2>
+    <p id="winTxt"></p>
+    <button class="btn big" id="again">Start over</button>
+  </div>
+</section>
+
 <div class="journal"><ul id="log" aria-live="polite"></ul></div>
 <div id="raid"><div>FEDERAL RAID<br><small class="raid-note">hands where we can see them</small></div></div>
+<canvas id="fx"></canvas>
 <script src="js/main.js"></script>
 
 </body></html>
